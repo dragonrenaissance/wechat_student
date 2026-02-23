@@ -1,0 +1,59 @@
+<view class="container">
+  <!-- 加载状态 -->
+  <block wx:if="{{isLoading}}">
+    <view class="loading-wrap">
+      <text class="loading-icon">⏳</text>
+      <view class="loading-text">正在加载个人信息...</view>
+    </view>
+  </block>
+
+  <!-- 已登录状态 -->
+  <block wx:elif="{{isLogin}}">
+    <!-- 顶部用户信息栏 -->
+    <view class="info-header">
+      <view class="user-info">
+        <view class="avatar">
+          <text class="avatar-icon">👤</text>
+        </view>
+        <view class="user-text">
+          <view class="user-name">{{studentName}}</view>
+          <view class="user-id">学号：{{studentId}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 功能宫格区域 -->
+    <view class="fun-grid">
+      <view class="grid-title">功能入口</view>
+      <view class="grid-container">
+        <!-- 学生成果提交宫格 -->
+        <view class="grid-item" bindtap="gotoStudentP">
+          <view class="item-icon">
+            <text class="icon-font">📝</text>
+          </view>
+          <view class="item-text">学生成果提交</view>
+        </view>
+        
+        <!-- 占位宫格（预留扩展） -->
+        <view class="grid-item" style="background: #f8fafc; opacity: 0.5;">
+          <view class="item-icon">
+            <text class="icon-font">⚙️</text>
+          </view>
+          <view class="item-text">更多功能敬请期待</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 未登录/获取信息失败状态 -->
+  <block wx:else>
+    <view class="empty-state">
+      <text class="empty-icon">{{errorStatus ? '❌' : '🔒'}}</text>
+      <view class="empty-text">{{errorMsg || '您尚未登录，请先登录后使用系统功能'}}</view>
+      <button class="login-btn" bindtap="gotoLogin">立即登录</button>
+      
+      <!-- 错误提示（可选） -->
+      <view class="error-text" wx:if="{{errorStatus}}">{{errorDetail}}</view>
+    </view>
+  </block>
+</view>

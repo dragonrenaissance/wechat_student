@@ -1,0 +1,60 @@
+<view class="register-container">
+  <view class="register-title">学生账号注册</view>
+  
+  <!-- 姓名输入框 -->
+  <view class="input-item">
+    <input 
+      placeholder="请输入姓名" 
+      value="{{name}}" 
+      bindinput="inputName"
+      type="text"
+      maxlength="20"
+    />
+  </view>
+  
+  <!-- 学号输入框 -->
+  <view class="input-item">
+    <input 
+      placeholder="请输入学号（如2024001）" 
+      value="{{studentId}}" 
+      bindinput="inputStudentId"
+      type="text"
+      maxlength="20"
+    />
+  </view>
+  
+  <!-- 密码输入框 -->
+  <view class="input-item">
+    <input 
+      placeholder="请设置密码（6-20位）" 
+      value="{{password}}" 
+      bindinput="inputPassword"
+      type="password"
+      maxlength="20"
+    />
+  </view>
+  
+  <!-- 确认密码输入框 -->
+  <view class="input-item">
+    <input 
+      placeholder="请确认密码" 
+      value="{{confirmPwd}}" 
+      bindinput="inputConfirmPwd"
+      type="password"
+      maxlength="20"
+    />
+  </view>
+  
+  <!-- 注册按钮 -->
+  <button 
+    class="register-btn" 
+    bindtap="register"
+    loading="{{loading}}"
+    disabled="{{loading || !name || !studentId || !password || !confirmPwd}}"
+  >
+    注册
+  </button>
+  
+  <!-- 跳转登录 -->
+  <view class="login-link" bindtap="toLogin">已有账号？立即登录</view>
+</view>

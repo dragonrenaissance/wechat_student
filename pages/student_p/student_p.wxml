@@ -1,0 +1,249 @@
+<view class="container">
+  <view class="page-title">学生成果统计</view>
+
+  <!-- 论文成果 -->
+  <view class="form-section">
+    <view class="section-title">论文成果</view>
+    <block wx:for="{{paperList}}" wx:key="index">
+      <view class="form-item">
+        <label class="form-label">论文标题</label>
+        <input 
+          class="form-input" 
+          placeholder="请输入论文标题" 
+          value="{{item.title}}" 
+          bindinput="inputPaperTitle" 
+          data-index="{{index}}" 
+        />
+        
+        <label class="form-label">发表期刊</label>
+        <input 
+          class="form-input" 
+          placeholder="请输入发表期刊名称" 
+          value="{{item.journal}}" 
+          bindinput="inputPaperJournal" 
+          data-index="{{index}}" 
+        />
+        
+        <label class="form-label">发表日期</label>
+        <picker mode="date" value="{{item.date}}" bindchange="bindDateChange" data-type="paper" data-index="{{index}}">
+          <view class="picker-input">{{item.date || '请选择发表日期'}}</view>
+        </picker>
+        
+        <label class="form-label">相关证明图片</label>
+        <view class="upload-area">
+          <view class="upload-img-list">
+            <block wx:for="{{item.images}}" wx:key="imgIndex" wx:for-item="imgUrl">
+              <view class="upload-img-item">
+                <image src="{{imgUrl}}" mode="aspectFill" bindtap="previewImage" data-urls="{{item.images}}" data-index="{{imgIndex}}" />
+                <button class="img-del-btn" bindtap="deleteImage" data-type="paper" data-index="{{index}}" data-img-index="{{imgIndex}}">×</button>
+              </view>
+            </block>
+            <button class="upload-btn" bindtap="chooseImage" data-type="paper" data-index="{{index}}" wx:if="{{item.images.length < 3}}">
+              <text>+</text>
+              <text class="upload-tip">上传图片</text>
+            </button>
+          </view>
+          <text class="upload-hint">最多上传3张图片，支持jpg/png格式</text>
+        </view>
+      </view>
+    </block>
+    <button class="add-btn" bindtap="addItem" data-type="paper">+ 添加论文成果</button>
+    <button class="del-item-btn" bindtap="deleteItem" data-type="paper">× 删除最后一条</button>
+  </view>
+
+  <!-- 资政报告 -->
+  <view class="form-section">
+    <view class="section-title">资政报告</view>
+    <block wx:for="{{policyList}}" wx:key="index">
+      <view class="form-item">
+        <label class="form-label">报告标题</label>
+        <input 
+          class="form-input" 
+          placeholder="请输入报告标题" 
+          value="{{item.title}}" 
+          bindinput="inputPolicyTitle" 
+          data-index="{{index}}" 
+        />
+        
+        <label class="form-label">采纳单位</label>
+        <input 
+          class="form-input" 
+          placeholder="请输入采纳单位名称" 
+          value="{{item.adopt_unit}}" 
+          bindinput="inputPolicyUnit" 
+          data-index="{{index}}" 
+        />
+        
+        <label class="form-label">提交日期</label>
+        <picker mode="date" value="{{item.date}}" bindchange="bindDateChange" data-type="policy" data-index="{{index}}">
+          <view class="picker-input">{{item.date || '请选择提交日期'}}</view>
+        </picker>
+        
+        <label class="form-label">相关证明图片</label>
+        <view class="upload-area">
+          <view class="upload-img-list">
+            <block wx:for="{{item.images}}" wx:key="imgIndex" wx:for-item="imgUrl">
+              <view class="upload-img-item">
+                <image src="{{imgUrl}}" mode="aspectFill" bindtap="previewImage" data-urls="{{item.images}}" data-index="{{imgIndex}}" />
+                <button class="img-del-btn" bindtap="deleteImage" data-type="policy" data-index="{{index}}" data-img-index="{{imgIndex}}">×</button>
+              </view>
+            </block>
+            <button class="upload-btn" bindtap="chooseImage" data-type="policy" data-index="{{index}}" wx:if="{{item.images.length < 3}}">
+              <text>+</text>
+              <text class="upload-tip">上传图片</text>
+            </button>
+          </view>
+          <text class="upload-hint">最多上传3张图片，支持jpg/png格式</text>
+        </view>
+      </view>
+    </block>
+    <button class="add-btn" bindtap="addItem" data-type="policy">+ 添加资政报告</button>
+    <button class="del-item-btn" bindtap="deleteItem" data-type="policy">× 删除最后一条</button>
+  </view>
+
+  <!-- 学术交流 -->
+  <view class="form-section">
+    <view class="section-title">学术交流</view>
+    <block wx:for="{{academicList}}" wx:key="index">
+      <view class="form-item">
+        <label class="form-label">交流名称</label>
+        <input 
+          class="form-input" 
+          placeholder="请输入学术交流名称" 
+          value="{{item.name}}" 
+          bindinput="inputAcademicName" 
+          data-index="{{index}}" 
+        />
+        
+        <label class="form-label">参与类型</label>
+        <picker mode="selector" range="{{participateTypes}}" value="{{item.typeIndex}}" bindchange="bindAcademicTypeChange" data-index="{{index}}">
+          <view class="picker-input">{{participateTypes[item.typeIndex]}}</view>
+        </picker>
+        
+        <label class="form-label">交流日期</label>
+        <picker mode="date" value="{{item.date}}" bindchange="bindDateChange" data-type="academic" data-index="{{index}}">
+          <view class="picker-input">{{item.date || '请选择交流日期'}}</view>
+        </picker>
+        
+        <label class="form-label">相关证明图片</label>
+        <view class="upload-area">
+          <view class="upload-img-list">
+            <block wx:for="{{item.images}}" wx:key="imgIndex" wx:for-item="imgUrl">
+              <view class="upload-img-item">
+                <image src="{{imgUrl}}" mode="aspectFill" bindtap="previewImage" data-urls="{{item.images}}" data-index="{{imgIndex}}" />
+                <button class="img-del-btn" bindtap="deleteImage" data-type="academic" data-index="{{index}}" data-img-index="{{imgIndex}}">×</button>
+              </view>
+            </block>
+            <button class="upload-btn" bindtap="chooseImage" data-type="academic" data-index="{{index}}" wx:if="{{item.images.length < 3}}">
+              <text>+</text>
+              <text class="upload-tip">上传图片</text>
+            </button>
+          </view>
+          <text class="upload-hint">最多上传3张图片，支持jpg/png格式</text>
+        </view>
+      </view>
+    </block>
+    <button class="add-btn" bindtap="addItem" data-type="academic">+ 添加学术交流</button>
+    <button class="del-item-btn" bindtap="deleteItem" data-type="academic">× 删除最后一条</button>
+  </view>
+
+  <!-- 志愿服务 -->
+  <view class="form-section">
+    <view class="section-title">志愿服务</view>
+    <block wx:for="{{volunteerList}}" wx:key="index">
+      <view class="form-item">
+        <label class="form-label">项目名称</label>
+        <input 
+          class="form-input" 
+          placeholder="请输入志愿服务项目名称" 
+          value="{{item.project_name}}" 
+          bindinput="inputVolunteerName" 
+          data-index="{{index}}" 
+        />
+        
+        <label class="form-label">服务时长（小时）</label>
+        <input 
+          class="form-input" 
+          placeholder="请输入服务时长" 
+          value="{{item.hours}}" 
+          bindinput="inputVolunteerHours" 
+          data-index="{{index}}" 
+          type="number" 
+        />
+        
+        <label class="form-label">服务日期</label>
+        <picker mode="date" value="{{item.date}}" bindchange="bindDateChange" data-type="volunteer" data-index="{{index}}">
+          <view class="picker-input">{{item.date || '请选择服务日期'}}</view>
+        </picker>
+        
+        <label class="form-label">相关证明图片</label>
+        <view class="upload-area">
+          <view class="upload-img-list">
+            <block wx:for="{{item.images}}" wx:key="imgIndex" wx:for-item="imgUrl">
+              <view class="upload-img-item">
+                <image src="{{imgUrl}}" mode="aspectFill" bindtap="previewImage" data-urls="{{item.images}}" data-index="{{imgIndex}}" />
+                <button class="img-del-btn" bindtap="deleteImage" data-type="volunteer" data-index="{{index}}" data-img-index="{{imgIndex}}">×</button>
+              </view>
+            </block>
+            <button class="upload-btn" bindtap="chooseImage" data-type="volunteer" data-index="{{index}}" wx:if="{{item.images.length < 3}}">
+              <text>+</text>
+              <text class="upload-tip">上传图片</text>
+            </button>
+          </view>
+          <text class="upload-hint">最多上传3张图片，支持jpg/png格式</text>
+        </view>
+      </view>
+    </block>
+    <button class="add-btn" bindtap="addItem" data-type="volunteer">+ 添加志愿服务</button>
+    <button class="del-item-btn" bindtap="deleteItem" data-type="volunteer">× 删除最后一条</button>
+  </view>
+
+  <!-- 获奖荣誉 -->
+  <view class="form-section">
+    <view class="section-title">获奖荣誉</view>
+    <block wx:for="{{awardList}}" wx:key="index">
+      <view class="form-item">
+        <label class="form-label">奖项名称</label>
+        <input 
+          class="form-input" 
+          placeholder="请输入奖项名称" 
+          value="{{item.name}}" 
+          bindinput="inputAwardName" 
+          data-index="{{index}}" 
+        />
+        
+        <label class="form-label">奖项级别</label>
+        <picker mode="selector" range="{{awardLevels}}" value="{{item.levelIndex}}" bindchange="bindAwardLevelChange" data-index="{{index}}">
+          <view class="picker-input">{{awardLevels[item.levelIndex]}}</view>
+        </picker>
+        
+        <label class="form-label">获奖日期</label>
+        <picker mode="date" value="{{item.date}}" bindchange="bindDateChange" data-type="award" data-index="{{index}}">
+          <view class="picker-input">{{item.date || '请选择获奖日期'}}</view>
+        </picker>
+        
+        <label class="form-label">相关证明图片</label>
+        <view class="upload-area">
+          <view class="upload-img-list">
+            <block wx:for="{{item.images}}" wx:key="imgIndex" wx:for-item="imgUrl">
+              <view class="upload-img-item">
+                <image src="{{imgUrl}}" mode="aspectFill" bindtap="previewImage" data-urls="{{item.images}}" data-index="{{imgIndex}}" />
+                <button class="img-del-btn" bindtap="deleteImage" data-type="award" data-index="{{index}}" data-img-index="{{imgIndex}}">×</button>
+              </view>
+            </block>
+            <button class="upload-btn" bindtap="chooseImage" data-type="award" data-index="{{index}}" wx:if="{{item.images.length < 3}}">
+              <text>+</text>
+              <text class="upload-tip">上传图片</text>
+            </button>
+          </view>
+          <text class="upload-hint">最多上传3张图片，支持jpg/png格式</text>
+        </view>
+      </view>
+    </block>
+    <button class="add-btn" bindtap="addItem" data-type="award">+ 添加获奖荣誉</button>
+    <button class="del-item-btn" bindtap="deleteItem" data-type="award">× 删除最后一条</button>
+  </view>
+
+  <!-- 提交按钮 -->
+  <button class="submit-btn" bindtap="formSubmit" loading="{{loading}}" disabled="{{loading}}">提交成果</button>
+</view>

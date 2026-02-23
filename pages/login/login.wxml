@@ -1,0 +1,39 @@
+<view class="login-container">
+  <view class="login-title">学生成果提交系统</view>
+  
+  <!-- 学号输入框 -->
+  <view class="input-item">
+    <input 
+      placeholder="请输入学号" 
+      value="{{studentId}}" 
+      bindinput="inputStudentId"
+      type="text"
+      maxlength="20"
+    />
+  </view>
+  
+  <!-- 密码输入框 -->
+  <view class="input-item">
+    <input 
+      placeholder="请输入密码" 
+      value="{{password}}" 
+      bindinput="inputPassword"
+      type="password"
+      maxlength="20"
+    />
+  </view>
+  
+  <!-- 登录按钮 -->
+  <button 
+    class="login-btn" 
+    bindtap="login"
+    loading="{{loading}}"
+    disabled="{{loading || !studentId || !password}}"
+  >
+    登录
+  </button>
+  <!-- 在登录按钮下方新增 -->
+<view class="register-link" bindtap="toRegister">暂无账号？立即注册</view>
+
+</view>
+
